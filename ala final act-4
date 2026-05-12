@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>PHP If and Switch Statements</title>
+
+    <style>
+        body{
+            background-color:#AFCBE3;
+            font-family:Arial, sans-serif;
+            color:#cc0066;
+            padding:20px;
+        }
+
+        h2{
+            color:#AFCBE3;
+        }
+
+        form{
+            background:white;
+            padding:15px;
+            margin-bottom:20px;
+            border-radius:10px;
+            width:320px;
+            box-shadow:0 0 10px rgba(0,0,0,0.1);
+        }
+
+        input[type="number"],
+        input[type="text"],
+        input[type="password"]{
+            width:95%;
+            padding:8px;
+            margin-top:5px;
+            margin-bottom:10px;
+            border:1px solid #4A5CA8;
+            border-radius:5px;
+        }
+
+        input[type="submit"]{
+            background-color:#AFCBE3;
+            color:white;
+            border:none;
+            padding:10px 15px;
+            border-radius:5px;
+            cursor:pointer;
+        }
+
+        input[type="submit"]:hover{
+            background-color:#AFCBE3;
+        }
+
+        .result{
+            margin-top:10px;
+            font-weight:bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- PART A: PHP if Statements -->
+
+<!-- Lab 1: Basic If Statement -->
+<?php
+$age = 18;
+
+if ($age >= 18) {
+    echo "You are eligible to vote";
+}
+?>
+
+
+
+<!-- Lab 2: If-Else Statement -->
+<!DOCTYPE html>
+<html>
+<body>
+
+<form method="POST">
+    Enter a number:
+    <input type="number" name="number">
+    <input type="submit" value="Check">
+</form>
+
+<?php
+if (isset($_POST['number'])) {
+    $num = $_POST['number'];
+
+    if ($num >= 0) {
+        echo "Positive number";
+    } else {
+        echo "Negative number";
+    }
+}
+?>
+
+</body>
+</html>
+
+
+
+<!-- Lab 3: If-ElseIf Statement -->
+<!DOCTYPE html>
+<html>
+<body>
+
+<form method="POST">
+    Enter grade:
+    <input type="number" name="grade">
+    <input type="submit" value="Check">
+</form>
+
+<?php
+if (isset($_POST['grade'])) {
+    $grade = $_POST['grade'];
+
+    if ($grade >= 90 && $grade <= 100) {
+        echo "Excellent";
+    } elseif ($grade >= 80) {
+        echo "Good";
+    } elseif ($grade >= 70) {
+        echo "Average";
+    } else {
+        echo "Failed";
+    }
+}
+?>
+
+</body>
+</html>
+
+
+
+<!-- Lab 4: Even or Odd Checker -->
+<!DOCTYPE html>
+<html>
+<body>
+
+<form method="POST">
+    Enter number:
+    <input type="number" name="num">
+    <input type="submit" value="Check">
+</form>
+
+<?php
+if (isset($_POST['num'])) {
+    $num = $_POST['num'];
+
+    if ($num % 2 == 0) {
+        echo "Even";
+    } else {
+        echo "Odd";
+    }
+}
+?>
+
+</body>
+</html>
+
+
+
+<!-- Lab 5: Largest of Three Numbers -->
+<!DOCTYPE html>
+<html>
+<body>
+
+<form method="POST">
+    Number 1: <input type="number" name="n1"><br><br>
+    Number 2: <input type="number" name="n2"><br><br>
+    Number 3: <input type="number" name="n3"><br><br>
+
+    <input type="submit" value="Find Largest">
+</form>
+
+<?php
+if (isset($_POST['n1'], $_POST['n2'], $_POST['n3'])) {
+
+    $n1 = $_POST['n1'];
+    $n2 = $_POST['n2'];
+    $n3 = $_POST['n3'];
+
+    if ($n1 >= $n2 && $n1 >= $n3) {
+        echo "Largest number is: $n1";
+    } elseif ($n2 >= $n1 && $n2 >= $n3) {
+        echo "Largest number is: $n2";
+    } else {
+        echo "Largest number is: $n3";
+    }
+}
+?>
+
+</body>
+</html>
+
+
+
+<!-- Lab 6: Password Checker -->
+<!DOCTYPE html>
+<html>
+<body>
+
+<form method="POST">
+    Enter password:
+    <input type="password" name="password">
+    <input type="submit" value="Login">
+</form>
+
+<?php
+$correctPassword = "admin123";
+
+if (isset($_POST['password'])) {
+
+    $password = $_POST['password'];
+
+    if ($password == $correctPassword) {
+        echo "Access Granted";
+    } else {
+        echo "Access Denied";
+    }
+}
+?>
+
+</body>
+</html>
+
+
+
+<!-- Lab 7: Leap Year Checker -->
+<!DOCTYPE html>
+<html>
+<body>
+
+<form method="POST">
+    Enter year:
+    <input type="number" name="year">
+    <input type="submit" value="Check">
+</form>
+
+<?php
+if (isset($_POST['year'])) {
+
+    $year = $_POST['year'];
+
+    if (($year % 4 == 0 && $year % 100 != 0) || ($year % 400 == 0)) {
+        echo "$year is a Leap Year";
+    } else {
+        echo "$year is NOT a Leap Year";
+    }
+}
+?>
+
+</body>
+</html>
+
+
+
+<!-- Lab 8: Nested If -->
+<!DOCTYPE html>
+<html>
+<body>
+
+<form method="POST">
+    Age:
+    <input type="number" name="age"><br><br>
+
+    Citizenship:
+    <input type="text" name="citizen"><br><br>
+
+    <input type="submit" value="Check">
+</form>
+
+<?php
+if (isset($_POST['age'], $_POST['citizen'])) {
+
+    $age = $_POST['age'];
+    $citizen = $_POST['citizen'];
+
+    if ($age >= 18) {
+
+        if (strtolower($citizen) == "filipino") {
+            echo "Eligible to vote";
+        } else {
+            echo "Not eligible to vote";
+        }
+
+    } else {
+        echo "Not eligible to vote";
+    }
+}
+?>
+
+</body>
+</html>
+
+
+
+<!-- Lab 9: Discount Calculator -->
+<!DOCTYPE html>
+<html>
+<body>
+
+<form method="POST">
+    Purchase Amount:
+    <input type="number" name="amount">
+    <input type="submit" value="Calculate">
+</form>
+
+<?php
+if (isset($_POST['amount'])) {
+
+    $amount = $_POST['amount'];
+
+    if ($amount >= 1000) {
+        $discount = $amount * 0.20;
+    } elseif ($amount >= 500) {
+        $discount = $amount * 0.10;
+    } else {
+        $discount = 0;
+    }
+
+    $final = $amount - $discount;
+
+    echo "Discount: $discount <br>";
+    echo "Final Amount: $final";
+}
+?>
+
+</body>
+</html>
+
+
+
+<!-- Lab 10: Simple Login System -->
+<!DOCTYPE html>
+<html>
+<body>
+
+<form method="POST">
+    Username:
+    <input type="text" name="username"><br><br>
+
+    Password:
+    <input type="password" name="password"><br><br>
+
+    <input type="submit" value="Login">
+</form>
+
+<?php
+if (isset($_POST['username'], $_POST['password'])) {
+
+    $username = $_POST['username'];
+    $password = $_POST['password'];
+
+    if ($username == "admin" && $password == "1234") {
+        echo "Login Successful";
+    } else {
+        echo "Invalid Username or Password";
+    }
+}
+?>
+
+</body>
+</html>
+
+
+
+<!-- =========================
+PART B: PHP switch Statements
+========================= -->
+
+<!-- Lab 11: Day of the Week -->
+<!DOCTYPE html>
+<html>
+<body>
+
+<form method="POST">
+    Enter number (1-7):
+    <input type="number" name="day">
+    <input type="submit" value="Show Day">
+</form>
+
+<?php
+if (isset($_POST['day'])) {
+
+    $day = $_POST['day'];
+
+    switch ($day) {
+        case 1:
+            echo "Monday";
+            break;
+
+        case 2:
+            echo "Tuesday";
+            break;
+
+        case 3:
+            echo "Wednesday";
+            break;
+
+        case 4:
+            echo "Thursday";
+            break;
+
+        case 5:
+            echo "Friday";
+            break;
+
+        case 6:
+            echo "Saturday";
+            break;
+
+        case 7:
+            echo "Sunday";
+            break;
+
+        default:
+            echo "Invalid Input";
+    }
+}
+?>
+
+</body>
+</html>
+
+
+
+<!-- Lab 12: Grade Description -->
+<!DOCTYPE html>
+<html>
+<body>
+
+<form method="POST">
+    Enter grade (A-F):
+    <input type="text" name="grade">
+    <input type="submit" value="Check">
+</form>
+
+<?php
+if (isset($_POST['grade'])) {
+
+    $grade = strtoupper($_POST['grade']);
+
+    switch ($grade) {
+
+        case "A":
+            echo "Excellent";
+            break;
+
+        case "B":
+            echo "Good";
+            break;
+
+        case "C":
+            echo "Average";
+            break;
+
+        case "D":
+            echo "Poor";
+            break;
+
+        case "F":
+            echo "Failed";
+            break;
+
+        default:
+            echo "Invalid Grade";
+    }
+}
+?>
+
+</body>
+</html>
+
+
+
+<!-- Lab 13: Simple Calculator -->
+<!DOCTYPE html>
+<html>
+<body>
+
+<form method="POST">
+    Number 1:
+    <input type="number" name="num1"><br><br>
+
+    Number 2:
+    <input type="number" name="num2"><br><br>
+
+    Operator (+, -, *, /):
+    <input type="text" name="operator"><br><br>
+
+    <input type="submit" value="Calculate">
+</form>
+
+<?php
+if (isset($_POST['num1'], $_POST['num2'], $_POST['operator'])) {
+
+    $num1 = $_POST['num1'];
+    $num2 = $_POST['num2'];
+    $operator = $_POST['operator'];
+
+    switch ($operator) {
+
+        case "+":
+            echo $num1 + $num2;
+            break;
+
+        case "-":
+            echo $num1 - $num2;
+            break;
+
+        case "*":
+            echo $num1 * $num2;
+            break;
+
+        case "/":
+            if ($num2 != 0) {
+                echo $num1 / $num2;
+            } else {
+                echo "Cannot divide by zero";
+            }
+            break;
+
+        default:
+            echo "Invalid Operator";
+    }
+}
+?>
+
+</body>
+</html>
+
+
+
+<!-- Lab 14: Menu Selection -->
+<!DOCTYPE html>
+<html>
+<body>
+
+<form method="POST">
+    Select Menu:
+    <input type="number" name="menu">
+    <input type="submit" value="Select">
+</form>
+
+<?php
+if (isset($_POST['menu'])) {
+
+    $menu = $_POST['menu'];
+
+    switch ($menu) {
+
+        case 1:
+            echo "Add Selected";
+            break;
+
+        case 2:
+            echo "Edit Selected";
+            break;
+
+        case 3:
+            echo "Delete Selected";
+            break;
+
+        default:
+            echo "Invalid Menu";
+    }
+}
+?>
+
+</body>
+</html>
+
+
+
+<!-- Lab 15: Month Name Generator -->
+<!DOCTYPE html>
+<html>
+<body>
+
+<form method="POST">
+    Enter month number (1-12):
+    <input type="number" name="month">
+    <input type="submit" value="Show Month">
+</form>
+
+<?php
+if (isset($_POST['month'])) {
+
+    $month = $_POST['month'];
+
+    switch ($month) {
+
+        case 1:
+            echo "January";
+            break;
+
+        case 2:
+            echo "February";
+            break;
+
+        case 3:
+            echo "March";
+            break;
+
+        case 4:
+            echo "April";
+            break;
+
+        case 5:
+            echo "May";
+            break;
+
+        case 6:
+            echo "June";
+            break;
+
+        case 7:
+            echo "July";
+            break;
+
+        case 8:
+            echo "August";
+            break;
+
+        case 9:
+            echo "September";
+            break;
+
+        case 10:
+            echo "October";
+            break;
+
+        case 11:
+            echo "November";
+            break;
+
+        case 12:
+            echo "December";
+            break;
+
+        default:
+            echo "Invalid Month";
+    }
+}
+?>
+
+</body>
+</html>
+
+
+
+<!-- Lab 16: Traffic Light System -->
+<!DOCTYPE html>
+<html>
+<body>
+
+<form method="POST">
+    Enter color:
+    <input type="text" name="color">
+    <input type="submit" value="Check">
+</form>
+
+<?php
+if (isset($_POST['color'])) {
+
+    $color = strtolower($_POST['color']);
+
+    switch ($color) {
+
+        case "red":
+            echo "Stop";
+            break;
+
+        case "yellow":
+            echo "Slow Down";
+            break;
+
+        case "green":
+            echo "Go";
+            break;
+
+        default:
+            echo "Invalid Color";
+    }
+}
+?>
+
+</body>
+</html>
